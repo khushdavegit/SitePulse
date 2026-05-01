@@ -34,7 +34,7 @@ interface Analytics {
   latency_history: LatencyData[];
 }
 
-const API_URL = 'http://127.0.0.1:8000';
+const API_URL = '/api';
 const fetcher = (url: string) => fetch(url).then((res) => res.json());
 
 export default function Dashboard() {

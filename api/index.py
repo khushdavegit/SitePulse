@@ -9,7 +9,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from schema import Base, Site, PingHistory
 import random
 
-SQLALCHEMY_DATABASE_URL = "sqlite:///./sitepulse.db"
+import os
+
+DB_PATH = "/tmp/sitepulse.db" if os.environ.get("VERCEL") else "./sitepulse.db"
+SQLALCHEMY_DATABASE_URL = f"sqlite:///{DB_PATH}"
 engine = create_engine(SQLALCHEMY_DATABASE_URL, connect_args={"check_same_thread": False})
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 

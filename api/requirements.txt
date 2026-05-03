@@ -1,4 +1,5 @@
-fastapi
-requests
-uvicorn
-sqlalchemy
+fastapi 
+requests 
+uvicorn 
+sqlalchemy 
+psycopg2-binary

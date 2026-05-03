@@ -11,9 +11,21 @@ import random
 
 import os
 
-DB_PATH = "/tmp/sitepulse.db" if os.environ.get("VERCEL") else "./sitepulse.db"
-SQLALCHEMY_DATABASE_URL = f"sqlite:///{DB_PATH}"
-engine = create_engine(SQLALCHEMY_DATABASE_URL, connect_args={"check_same_thread": False})
+POSTGRES_URL = os.environ.get("POSTGRES_URL")
+
+if POSTGRES_URL:
+    if POSTGRES_URL.startswith("postgres://"):
+        POSTGRES_URL = POSTGRES_URL.replace("postgres://", "postgresql://", 1)
+    SQLALCHEMY_DATABASE_URL = POSTGRES_URL
+    # For neon serverless postgres
+    if "?sslmode=" not in SQLALCHEMY_DATABASE_URL:
+        SQLALCHEMY_DATABASE_URL += "?sslmode=require"
+    engine = create_engine(SQLALCHEMY_DATABASE_URL)
+else:
+    DB_PATH = "./sitepulse.db"
+    SQLALCHEMY_DATABASE_URL = f"sqlite:///{DB_PATH}"
+    engine = create_engine(SQLALCHEMY_DATABASE_URL, connect_args={"check_same_thread": False})
+
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 Base.metadata.create_all(bind=engine)
